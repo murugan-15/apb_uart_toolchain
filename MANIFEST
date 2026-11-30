@@ -1,0 +1,24 @@
+prefix: /opt/eda
+installer: scripts/install_toolchain.sh at project commit b91516c
+installer sha256: 30e585055be1405de2a8bdd69e054513e1347fc63254cf688432d05e3e97e2c0
+VERILATOR_TAG=v5.050
+IVERILOG_TAG=v13_0
+YOSYS_TAG=v0.69
+SBY_TAG=v0.69
+YICES_TAG=yices-2.7.0
+Z3_VERSION=5.1.0.0
+MCY_TAG=v0.69
+EQY_TAG=v0.69
+UVM_TAG=uvm-2020-3.2
+SVLINT_VERSION=0.9.5
+--- versions reported by the packed tools ---
+Verilator 5.050 2026-07-01 rev v5.050
+Icarus Verilog version 13.0 (stable) (v13_0-dirty)
+Yosys 0.69 (git sha1 9f75ca1f9, Release, GNU /usr/bin/c++ 13.3.0)
+Yices 2.7.0
+Z3 version 5.1.0 - 64 bit
+svlint 0.9.5
+sby v0.69
+mcy v0.69
+eqy v0.69
+uvm-verilator uvm-2020-3.2
