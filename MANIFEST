@@ -1,6 +1,6 @@
 prefix: /opt/eda
-installer: scripts/install_toolchain.sh at project commit b91516c
-installer sha256: 30e585055be1405de2a8bdd69e054513e1347fc63254cf688432d05e3e97e2c0
+installer: scripts/install_toolchain.sh at project commit 1334d65
+installer sha256: 838eabdbc32b9d9e37e37920a8ee09521e5d9762b987c6968ae6c2e09c9f5157
 VERILATOR_TAG=v5.050
 IVERILOG_TAG=v13_0
 YOSYS_TAG=v0.69
@@ -11,6 +11,9 @@ MCY_TAG=v0.69
 EQY_TAG=v0.69
 UVM_TAG=uvm-2020-3.2
 SVLINT_VERSION=0.9.5
+NEXTPNR_XILINX_SHA=bc9b234634cf80756b04ad4ea5f8e7a83293c425   # openXC7/nextpnr-xilinx
+PRJXRAY_SHA=c9f02d8576042325425824647ab5555b1bc77833          # f4pga/prjxray (cloned --recursive)
+OPENXC7_PART=xc7a35tcpg236-1
 --- versions reported by the packed tools ---
 Verilator 5.050 2026-07-01 rev v5.050
 Icarus Verilog version 13.0 (stable) (v13_0-dirty)
@@ -22,3 +25,4 @@ sby v0.69
 mcy v0.69
 eqy v0.69
 uvm-verilator uvm-2020-3.2
+openxc7 bc9b234634cf80756b04ad4ea5f8e7a83293c425 c9f02d8576042325425824647ab5555b1bc77833 

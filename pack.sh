@@ -14,11 +14,12 @@ tar -C "$PREFIX" -cf - . | zstd -q -T0 -19 | split -b 90M -d - "$HERE/parts/eda.
   echo "prefix: $PREFIX"
   echo "installer: scripts/install_toolchain.sh at project commit $(git -C "$PROJ" rev-parse --short HEAD)"
   echo "installer sha256: $(sha256sum "$PROJ/scripts/install_toolchain.sh" | cut -d' ' -f1)"
-  grep -E '^[A-Z0-9_]+_(TAG|VERSION)=' "$PROJ/scripts/install_toolchain.sh"
+  grep -E '^[A-Z0-9_]+_(TAG|VERSION|SHA|PART)=' "$PROJ/scripts/install_toolchain.sh"
   echo "--- versions reported by the packed tools ---"
   export PATH="$PREFIX/bin:$PATH"
   verilator --version; iverilog -V 2>&1 | sed -n 1p; yosys -V; yices --version | sed -n 1p; z3 --version
   svlint --version
   for t in sby mcy eqy uvm-verilator; do echo "$t $(cat "$PREFIX/share/$t/VERSION" 2>/dev/null || echo missing)"; done
+  echo "openxc7 $(tr '\n' ' ' <"$PREFIX/openxc7/share/openxc7/VERSION" 2>/dev/null || echo missing)"
 } >"$HERE/MANIFEST"
 du -sh "$HERE/parts"; cat "$HERE/MANIFEST"
