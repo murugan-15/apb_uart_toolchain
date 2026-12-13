@@ -15,5 +15,20 @@ verify the restored environment before collecting evidence.
   whenever a pin in the installer changes.
 - `unpack.sh [PREFIX]`: checks every part against `SHA256SUMS` (refuses a damaged cache), then unpacks.
 
-The cloud environment's setup script runs `unpack.sh`, then the project's installer, which installs the apt and
-pip dependencies, skips every tool already at its pinned version and rebuilds any tool whose pin changed.
+The archive prebuilds Verilator, Icarus Verilog, Yosys, SymbiYosys (`sby`), Yices, Z3, `mcy`, `eqy`, `svlint`,
+`uvm-verilator`, and the optional Gate 10 openXC7 tools (`nextpnr-xilinx` and Project X-Ray). `MANIFEST` records
+their pins and reported versions; it does not inventory Python packages.
+
+Restore on Linux from the two repositories, running each command in its stated checkout:
+
+```sh
+# in the apb_uart_toolchain checkout
+sudo ./unpack.sh /opt/eda
+
+# in the APB_UART_subsystem checkout
+sudo scripts/install_toolchain.sh /opt/eda
+```
+
+`unpack.sh` verifies the archive checksums and extracts the prebuilt tools; if `zstd` is missing, it installs that
+system package. The project installer remains the source of truth: it installs its pinned apt build/runtime
+dependencies, `z3-solver`, and the exact Python packages in [`requirements-tools.txt`](https://github.com/murugan-15/APB_UART_subsystem/blob/main/requirements-tools.txt), verifies the restored tools, skips pins that already match and rebuilds mismatches. The Python set includes SystemRDL/PeakRDL, slang (`pyslang`), FuseSoC/Edalize, WaveDrom, REUSE with `charset-normalizer`, and Ruff. Use the installer from the project repository root; its `--verify` mode is read-only.
